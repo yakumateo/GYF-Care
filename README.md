@@ -9,13 +9,13 @@ con 1 400 registros de pacientes que incluyen gravedad, distrito y coordenadas, 
 
 | Versión | Qué contiene |
 |---|---|
-| [`0a2a9a0`](https://github.com/yakumateo/GYF-Care/tree/0a2a9a0) | Algoritmos y datos en este repositorio. Es la mejor para leer el código |
+| [`algoritmos`](https://github.com/yakumateo/GYF-Care/tree/algoritmos) | Algoritmos y datos en este repositorio. Es la mejor para leer el código |
 | `main` | Solo la interfaz. Consulta los datos y los algoritmos a un backend que ya no está en línea |
 
-## Algoritmos en `0a2a9a0`
+## Algoritmos en la rama `algoritmos`
 
-- **Asignación greedy** y **flujo de costo mínimo**, en [`domain/algorithms.py`](https://github.com/yakumateo/GYF-Care/blob/0a2a9a0/domain/algorithms.py).
-- **Union-Find** para unir departamentos y ampliar la búsqueda de hospitales, en [`infrastructure/ufds_service.py`](https://github.com/yakumateo/GYF-Care/blob/0a2a9a0/infrastructure/ufds_service.py).
+- **Asignación greedy** y **flujo de costo mínimo**, en [`domain/algorithms.py`](https://github.com/yakumateo/GYF-Care/blob/algoritmos/domain/algorithms.py).
+- **Union-Find** para unir departamentos y ampliar la búsqueda de hospitales, en [`infrastructure/ufds_service.py`](https://github.com/yakumateo/GYF-Care/blob/algoritmos/infrastructure/ufds_service.py).
 
 La interfaz de `main` también compara Dijkstra y Bellman-Ford, pero ese cálculo ocurre en el backend.
 
@@ -24,12 +24,12 @@ La interfaz de `main` también compara Dijkstra y Bellman-Ford, pero ese cálcul
 ```bash
 git clone https://github.com/yakumateo/GYF-Care.git
 cd GYF-Care
-git checkout 0a2a9a0
+git checkout algoritmos
 pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-Las rutas por carretera necesitan una clave propia de [OpenRouteService](https://openrouteservice.org/).
+Las rutas por carretera necesitan una clave propia de [OpenRouteService](https://openrouteservice.org/), en la variable `ORS_API_KEY`.
 
 ## Autoría
 
