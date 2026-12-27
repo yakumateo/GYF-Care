@@ -1,35 +1,37 @@
 # GYF Care
 
-Aplicación de demo para asignación inteligente de pacientes a hospitales usando teoría de grafos y algoritmos de optimización.
+Asignación de pacientes a hospitales con teoría de grafos, para el curso de Complejidad Algorítmica de la UPC (2025). Trabaja
+con 1 400 registros de pacientes que incluyen gravedad, distrito y coordenadas, sin nombres ni documentos.
 
-## Estructura del proyecto
+**Stack:** Python · Streamlit · NetworkX · pandas · Folium · OpenRouteService
 
-- `application/assignment_service.py` — servicio de aplicación que orquesta algoritmos y actualiza estado.
-- `domain/algorithms.py` — algoritmos: greedy y min-cost flow.
-- `domain/entities.py` — dataclasses del dominio (opcional).
-- `infrastructure/data_loader.py` — carga de CSV (cacheada).
-- `infrastructure/geo_utils.py` — funciones de distancia / hospitales cercanos.
-- `presentation/ui_map.py` — pestaña del mapa.
-- `presentation/ui_graph.py` — pestaña del grafo.
-- `presentation/ui_assignment.py` — pestaña de asignación (interactiva).
-- `shared/config.py` — constantes de configuración.
-- `data/` — (`pacientes.csv`, `hospitales.csv`).
+## Dos versiones
 
-## Requisitos (ejemplo)
+| Versión | Qué contiene |
+|---|---|
+| [`0a2a9a0`](https://github.com/yakumateo/GYF-Care/tree/0a2a9a0) | Algoritmos y datos en este repositorio. Es la mejor para leer el código |
+| `main` | Solo la interfaz. Consulta los datos y los algoritmos a un backend que ya no está en línea |
 
-- streamlit
-- pandas
-- networkx
-- haversine
-- folium
-- streamlit-folium
-- matplotlib
+## Algoritmos en `0a2a9a0`
 
-## Instalar:
+- **Asignación greedy** y **flujo de costo mínimo**, en [`domain/algorithms.py`](https://github.com/yakumateo/GYF-Care/blob/0a2a9a0/domain/algorithms.py).
+- **Union-Find** para unir departamentos y ampliar la búsqueda de hospitales, en [`infrastructure/ufds_service.py`](https://github.com/yakumateo/GYF-Care/blob/0a2a9a0/infrastructure/ufds_service.py).
 
-`pip install -r requirements.txt`
+La interfaz de `main` también compara Dijkstra y Bellman-Ford, pero ese cálculo ocurre en el backend.
 
-## Run:
+## Cómo ejecutar la versión con algoritmos
 
-`streamlit run streamlit_app.py`
-`python -m streamlit run streamlit_app.py`
+```bash
+git clone https://github.com/yakumateo/GYF-Care.git
+cd GYF-Care
+git checkout 0a2a9a0
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+Las rutas por carretera necesitan una clave propia de [OpenRouteService](https://openrouteservice.org/).
+
+## Autoría
+
+Proyecto de curso desarrollado en su mayor parte por [Yaku Mateo Guzmán](https://github.com/yakumateo), con aportes de un compañero
+en la interfaz y el backend.
