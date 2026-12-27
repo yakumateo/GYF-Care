@@ -15,7 +15,7 @@ MAP_HEIGHT = 650
 # Puedes sobreescribir ORS_API_KEY con variable de entorno.
 ORS_API_KEY = os.getenv(
     "ORS_API_KEY",
-    "eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6IjdjNDczMzkwZmIzNDQxMGZiNWFiNWE5YjcyMTg1MjI2IiwiaCI6Im11cm11cjY0In0=",
+    "",
 )
 ORS_BASE_URL = "https://api.openrouteservice.org"
 # Endpoint estándar (no GeoJSON). El RouteService ya soporta ambos formatos.
